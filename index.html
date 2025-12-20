@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Мій випускний сайт</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.75);
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+    background: linear-gradient(90deg, #1e90ff, #66a6ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.section {
+    position: absolute;
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+    filter: blur(6px);
+    pointer-events: none;
+    transition: 0.6s ease;
+}
+
+.section.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    pointer-events: auto;
+}
+
+.container {
+    background: rgba(255,255,255,0.92);
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    width: 760px;
+}
+
+
+.works {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.works::-webkit-scrollbar {
+    width: 8px;
+}
+.works::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #1e90ff, #66a6ff);
+    border-radius: 10px;
+}
+
+.work-card {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: 0.5s ease;
+}
+
+.work-card.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.work-card h3 {
+    margin: 0 0 6px;
+    color: #1e90ff;
+}
+
+.work-card span {
+    font-size: 14px;
+    color: #555;
+}
+
+.work-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #1e90ff, #66a6ff);
+    color: white;
+    font-size: 14px;
+}
+
+
+button {
+    padding: 15px 40px;
+    font-size: 18px;
+    margin: 12px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1e90ff, #66a6ff);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(30,144,255,0.6);
+}
+
+footer {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.7);
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 -8px 25px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Мій випускний сайт</h1>
+</header>
+
+<main>
+
+<div class="section active" id="home">
+    <div class="container">
+        <h2>Ласкаво прошу ✨</h2>
+        <button onclick="showSection('about')">Про мене</button>
+        <button onclick="showSection('works')">Мої роботи</button>
+    </div>
+</div>
+
+<div class="section" id="about">
+    <div class="container">
+        <h2>Про мене</h2>
+        <p>Мене звати Денис. Менi 13 рокiв. Протягом курсу я вчив JS i це мiй сайт.</p>
+        <button onclick="showSection('home')">⬅ Назад</button>
+    </div>
+</div>
+
+<div class="section" id="works">
+    <div class="container">
+        <h2>Мої роботи</h2>
+
+        <div class="works" id="worksList">
+
+            <div class="work-card"><h3>💳 Банкомат</h3><span>if / else</span><br><a href="bankomat.html">Відкрити</a></div>
+            <div class="work-card"><h3>💬 Компліменти</h3><span>Масиви</span><br><a href="compliments.html">Відкрити</a></div>
+            <div class="work-card"><h3>👤 Вік</h3><span>if / else</span><br><a href="age.html">Відкрити</a></div>
+            <div class="work-card"><h3>🐾 Тварини</h3><span>Масиви</span><br><a href="animals.html">Відкрити</a></div>
+            <div class="work-card"><h3>📦 Масив</h3><span>Цикли</span><br><a href="array.html">Відкрити</a></div>
+            <div class="work-card"><h3>🎨 Canvas</h3><span>Графіка</span><br><a href="canvas.html">Відкрити</a></div>
+            <div class="work-card"><h3>❓ Вікторина</h3><span>Рядки</span><br><a href="characterquiz.html">Відкрити</a></div>
+            <div class="work-card"><h3>🧮 Формула</h3><span>Математика</span><br><a href="formula.html">Відкрити</a></div>
+            <div class="work-card"><h3>📊 Оцінки</h3><span>Умови</span><br><a href="marks.html">Відкрити</a></div>
+            <div class="work-card"><h3>✖️ Множення</h3><span>Цикли</span><br><a href="mnozjennia.html">Відкрити</a></div>
+            <div class="work-card"><h3>🌍 Населення</h3><span>Текст</span><br><a href="population.html">Відкрити</a></div>
+            <div class="work-card"><h3>🍂 Пора року</h3><span>Логіка</span><br><a href="season.html">Відкрити</a></div>
+            <div class="work-card"><h3>🚫 Спам</h3><span>Рядки</span><br><a href="spam.html">Відкрити</a></div>
+            <div class="work-card"><h3>⭐ Зірочки</h3><span>Цикли</span><br><a href="stars.html">Відкрити</a></div>
+            <div class="work-card"><h3>🔀 Switch</h3><span>switch / case</span><br><a href="switches.html">Відкрити</a></div>
+            <div class="work-card"><h3>🔢 Числа</h3><span>Порівняння</span><br><a href="testnumbers.html">Відкрити</a></div>
+            <div class="work-card"><h3>🔠 Заголовна літера</h3><span>Рядки</span><br><a href="upper.html">Відкрити</a></div>
+
+        </div>
+
+        <button onclick="showSection('home')">⬅ Назад</button>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <span>Зроблено в 2025</span>
+</footer>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('show');
+    });
+}, { root: document.querySelector('.works'), threshold: 0.1 });
+
+document.querySelectorAll('.work-card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
