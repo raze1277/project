@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Населення країн</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.quiz-container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+input {
+    padding: 10px;
+    font-size: 16px;
+}
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-left: 10px;
+}
+#answer {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>Населення країни</h1>
+    <input id="countryInput" placeholder="Введи країну">
+    <button onclick="show()">OK</button>
+    <div id="answer"></div>
+</div>
+
+<script>
+const countries = [
+  { country: "Китай", population: 1412 },
+  { country: "Індія", population: 1429 },
+  { country: "США", population: 339 },
+  { country: "Індонезія", population: 277 },
+  { country: "Пакистан", population: 241 },
+  { country: "Нігерія", population: 227 },
+  { country: "Бразилія", population: 216 },
+  { country: "Бангладеш", population: 173 },
+  { country: "Мексика", population: 129 },
+  { country: "Японія", population: 123 },
+  { country: "Ефіопія", population: 126 },
+  { country: "Філіппіни", population: 117 },
+  { country: "Єгипет", population: 112 },
+  { country: "Вʼєтнам", population: 99 },
+  { country: "ДР Конго", population: 102 },
+  { country: "Туреччина", population: 86 },
+  { country: "Іран", population: 89 },
+  { country: "Німеччина", population: 84 },
+  { country: "Таїланд", population: 71 },
+  { country: "Велика Британія", population: 68 },
+  { country: "Франція", population: 65 },
+  { country: "Італія", population: 59 },
+  { country: "ПАР", population: 61 },
+  { country: "Танзанія", population: 67 },
+  { country: "Мʼянма", population: 55 },
+  { country: "Південна Корея", population: 52 },
+  { country: "Колумбія", population: 52 },
+  { country: "Іспанія", population: 48 },
+  { country: "Аргентина", population: 46 },
+  { country: "Алжир", population: 46 },
+  { country: "Судан", population: 49 },
+  { country: "Україна", population: 36 },
+  { country: "Ірак", population: 45 },
+  { country: "Афганістан", population: 43 },
+  { country: "Польща", population: 38 },
+  { country: "Канада", population: 40 },
+  { country: "Марокко", population: 37 },
+  { country: "Саудівська Аравія", population: 36 },
+  { country: "Перу", population: 34 }
+];
+
+function show() {
+  const name = document.getElementById("countryInput").value;
+  const answer = document.getElementById("answer");
+
+  const country = countries.find(c => c.country === name);
+
+  answer.innerText = country
+    ?`${country.country} — ${country.population} млн людей`
+    : "Такої країни немає";
+}
+</script>
+
+
+</body>
+</html>
