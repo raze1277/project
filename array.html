@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Масив кольорів</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        h1 {
+            color: #1e90ff;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            margin: 10px 5px 0 5px;
+            border: none;
+            border-radius: 10px;
+            background-color: #1e90ff;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background-color: #104e8b;
+            transform: scale(1.05);
+        }
+        #output {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            word-wrap: break-word;
+        }
+        #output.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Масив кольорів</h1>
+        <p>Натискайте кнопки, щоб бачити зміни масиву:</p>
+        <button onclick="step1()">Початковий масив</button>
+        <button onclick="step2()">Додати "червоний"</button>
+        <button onclick="step3()">Змінити передостанній на "чорний"</button>
+        <button onclick="step4()">Видалити перший елемент</button>
+        <button onclick="step5()">Додати "помаранчевий" та "зелений" на початок</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        let colors = ["жовтий", "синій"];
+        let outputDiv = document.getElementById("output");
+
+        function showOutput() {
+            outputDiv.classList.remove("show");
+            void outputDiv.offsetWidth;
+            outputDiv.classList.add("show");
+        }
+
+        function step1() {
+            outputDiv.innerHTML = colors.join(", ");
+            showOutput();
+        }
+
+        function step2() {
+            colors.push("червоний");
+            outputDiv.innerHTML = colors.join(", ");
+            showOutput();
+        }
+
+        function step3() {
+            colors[colors.length - 2] = "чорний";
+            outputDiv.innerHTML = colors.join(", ");
+            showOutput();
+        }
+
+        function step4() {
+            colors.shift();
+            outputDiv.innerHTML = colors.join(", ");
+            showOutput();
+        }
+
+        function step5() {
+            colors.unshift("помаранчевий", "зелений");
+            outputDiv.innerHTML = colors.join(", ");
+            showOutput();
+        }
+    </script>
+</body>
+</html>

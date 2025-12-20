@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рандомні тваринки</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        h1 {
+            color: #1e90ff;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        input[type="number"] {
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid #1e90ff;
+            width: 200px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        input[type="number"]:focus {
+            border-color: #104e8b;
+            box-shadow: 0 0 10px rgba(30,144,255,0.5);
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 10px;
+            background-color: #1e90ff;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background-color: #104e8b;
+            transform: scale(1.05);
+        }
+        #output {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            word-wrap: break-word;
+        }
+        #output.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Рандомні тваринки</h1>
+        <p>Скільки тваринок ви хочете побачити?</p>
+        <input type="number" id="numAnimals" placeholder="Введіть число">
+        <button onclick="showAnimals()">Показати</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        let animals = [
+            "Кіт", "Собака", "Кролик", "Хом'як", "Папуга", "Черепаха", "Морська свинка",
+            "Лисиця", "Вовк", "Миша", "Щур", "Овечка", "Коза", "Кінь", "Корова",
+            "Свиня", "Лама", "Єнот", "Леопард", "Тигр", "Лев", "Жираф", "Слон",
+            "Кенгуру", "Панда", "Мавпа", "Павич", "Фламінго", "Акула", "Дельфін"
+        ];
+
+        function showAnimals() {
+            let number = document.getElementById("numAnimals").value;
+            let outputDiv = document.getElementById("output");
+            outputDiv.innerHTML = "";
+
+            for (let i = 0; i < number; i++) {
+                let randAnimal = Math.floor(Math.random() * animals.length);
+                outputDiv.innerHTML += animals[randAnimal] + ", ";
+            }
+
+            outputDiv.classList.remove("show");
+            void outputDiv.offsetWidth;
+            outputDiv.classList.add("show");
+        }
+    </script>
+</body>
+</html>

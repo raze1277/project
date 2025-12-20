@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Милий котик</title>
+</head>
+<body style="background:#f7f7f7">
+
+<canvas id="cat" width="300" height="300"></canvas>
+
+<script>
+const c = document.getElementById("cat");
+const ctx = c.getContext("2d");
+
+ctx.beginPath();
+ctx.arc(150, 160, 80, 0, Math.PI * 2);
+ctx.fillStyle = "#f6c177";
+ctx.fill();
+ctx.stroke();
+
+ctx.fillStyle = "#f6c177";
+ctx.beginPath();
+ctx.moveTo(90, 110);
+ctx.lineTo(110, 50);
+ctx.lineTo(140, 110);
+ctx.fill();
+ctx.stroke();
+
+ctx.beginPath();
+ctx.moveTo(210, 110);
+ctx.lineTo(190, 50);
+ctx.lineTo(160, 110);
+ctx.fill();
+ctx.stroke();
+
+ctx.fillStyle = "#f4a6b8";
+ctx.beginPath();
+ctx.moveTo(100, 105);
+ctx.lineTo(115, 70);
+ctx.lineTo(130, 105);
+ctx.fill();
+
+ctx.beginPath();
+ctx.moveTo(200, 105);
+ctx.lineTo(185, 70);
+ctx.lineTo(170, 105);
+ctx.fill();
+
+ctx.fillStyle = "#2d2d2d";
+ctx.beginPath();
+ctx.arc(120, 160, 10, 0, Math.PI * 2);
+ctx.arc(180, 160, 10, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.fillStyle = "white";
+ctx.beginPath();
+ctx.arc(123, 157, 3, 0, Math.PI * 2);
+ctx.arc(183, 157, 3, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.fillStyle = "#f29aa3";
+ctx.beginPath();
+ctx.arc(105, 185, 8, 0, Math.PI * 2);
+ctx.arc(195, 185, 8, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.fillStyle = "#e8899a";
+ctx.beginPath();
+ctx.arc(150, 175, 6, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.strokeStyle = "#2d2d2d";
+ctx.beginPath();
+ctx.moveTo(150, 181);
+ctx.lineTo(140, 192);
+ctx.moveTo(150, 181);
+ctx.lineTo(160, 192);
+ctx.stroke();
+
+ctx.beginPath();
+ctx.moveTo(80, 175);
+ctx.lineTo(130, 175);
+ctx.moveTo(80, 185);
+ctx.lineTo(130, 180);
+
+ctx.moveTo(220, 175);
+ctx.lineTo(170, 175);
+ctx.moveTo(220, 185);
+ctx.lineTo(170, 180);
+ctx.stroke();
+</script>
+
+</body>
+</html>

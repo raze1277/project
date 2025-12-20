@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Банкомат</title>
+
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.quiz-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    width: 500px;
+}
+h1 {
+    color: #1e90ff;
+    margin-bottom: 35px;
+    font-size: 2.8em;
+}
+p {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>Банкомат</h1>
+    <p id="result"></p>
+</div>
+
+<script>
+let sum = +prompt("Введи суму від 100 до 3000");
+
+let result = document.getElementById("result");
+
+if (sum >= 100 && sum <= 3000) {
+    result.innerHTML = "✅ Гроші видано: " + sum + " грн";
+    result.style.color = "green";
+} 
+
+else {
+    result.innerHTML = "❌ Видача неможлива";
+    result.style.color = "red";
+}
+</script>
+
+</body>
+</html>
